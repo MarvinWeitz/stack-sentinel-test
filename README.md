@@ -32,7 +32,7 @@ Set by hand under Settings -> Secrets and variables -> Actions:
 | Variable | Value | Why |
 | --- | --- | --- |
 | `SENTINEL_SOURCE` | `github:MarvinWeitz/stack-sentinel#main` | Runs the fork's `main`. Point it at a feature branch only while you test that branch, and set it back to `main` before the branch is deleted, or every run fails. |
-| `SENTINEL_FIX_MODE` | `pr` | Opens fix PRs |
+| `SENTINEL_FIX_MODE` | `pr` | Opens fix PRs. It also makes the workflow run its `fix` job, which may write, instead of the read-only `report` job. The dashboard is turned on in `sentinel.config.json` and needs the `fix` job too, which this variable already gives it. |
 | `SENTINEL_FAIL_ON` | `never` | Keeps the run green although it finds problems |
 | `SENTINEL_MIN_RELEASE_AGE_DAYS` | `3` | Skips releases younger than 3 days |
 
