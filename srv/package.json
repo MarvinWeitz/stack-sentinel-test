@@ -1,7 +1,4 @@
 {
   "name": "sentinel-test-srv",
-  "private": true,
-  "engines": {
-    "node": "^26"
-  }
+  "private": true
 }

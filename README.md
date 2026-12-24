@@ -18,9 +18,13 @@ outdated or vulnerable setup, so a run has something to report and to fix.
 | `sentinel.config.json` | All fix groups, `autoMerge: patch`, 3 ignore rules, dashboard | See below |
 
 The ignore rules in `sentinel.config.json` test three cases: the minimist advisory is ignored
-until 2026-12-31, the left-pad rule matches nothing and is reported as unused, and the
+until 2027-12-31, the left-pad rule matches nothing and is reported as unused, and the
 `ui5-mock.yaml` rule has expired, so its finding comes back. The dashboard is an issue that the
 run keeps up to date.
+
+Don't merge the fix PRs: the outdated versions are the test cases, and merging them leaves the
+next run nothing to fix. To try a fix PR end to end, merge it and then restore the files it
+changed from the commit before.
 
 A second run leaves the open fix PRs unchanged and opens no new ones. When `main` moves, a run
 rebuilds the fix branches on the new `main`; that is expected.

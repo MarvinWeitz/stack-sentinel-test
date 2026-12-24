@@ -12,7 +12,7 @@
   "ignore": [
     {
       "advisory": "GHSA-xvch-5gv4-984h",
-      "until": "2026-12-31",
+      "until": "2027-12-31",
       "reason": "Test: minimist is only used by a build script"
     },
     {
